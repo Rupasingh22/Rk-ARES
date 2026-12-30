@@ -1,0 +1,71 @@
+from fastapi import APIRouter
+
+from app.api.v1.endpoints import (
+    ai_analysis,
+    ai_quality,
+    alerts,
+    analytics,
+    approvals,
+    assets,
+    attack_coverage,
+    audit,
+    auth,
+    copilot,
+    detections,
+    entities,
+    events,
+    health,
+    hunting,
+    incidents,
+    investigations,
+    invitations,
+    knowledge,
+    playbooks,
+    posture,
+    reports,
+    response,
+    risk,
+    soc,
+    threat_intel,
+    timeline,
+    users,
+    vulnerabilities,
+    workspace,
+)
+
+api_router = APIRouter()
+api_router.include_router(health.router, tags=["health"])
+api_router.include_router(auth.router)
+api_router.include_router(invitations.router)
+api_router.include_router(events.router)
+api_router.include_router(detections.router)
+api_router.include_router(alerts.router)
+api_router.include_router(incidents.router)
+api_router.include_router(threat_intel.router)
+api_router.include_router(risk.router)
+api_router.include_router(ai_analysis.router)
+api_router.include_router(copilot.router)
+api_router.include_router(investigations.router)
+api_router.include_router(knowledge.router)
+api_router.include_router(ai_quality.router)
+api_router.include_router(playbooks.router)
+api_router.include_router(approvals.router)
+api_router.include_router(response.router)
+api_router.include_router(soc.router)
+api_router.include_router(hunting.router)
+api_router.include_router(entities.router)
+api_router.include_router(timeline.router)
+api_router.include_router(analytics.router)
+api_router.include_router(attack_coverage.router)
+api_router.include_router(reports.router)
+api_router.include_router(workspace.router)
+api_router.include_router(assets.router)
+api_router.include_router(assets.discovery_router)
+api_router.include_router(vulnerabilities.router)
+api_router.include_router(vulnerabilities.exposure_router)
+api_router.include_router(posture.remediation_router)
+api_router.include_router(posture.risk_acceptance_router)
+api_router.include_router(posture.controls_router)
+api_router.include_router(posture.posture_router)
+api_router.include_router(audit.router)
+api_router.include_router(users.router)
